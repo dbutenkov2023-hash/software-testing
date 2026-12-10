@@ -1,4 +1,4 @@
-VOWELS = "aeiouy"
+VOWELS = "aeiouyаеєиіїоуюя"
 
 
 def check_positive_number(value: str) -> int:
@@ -13,7 +13,7 @@ def check_positive_number(value: str) -> int:
 
 def count_vowels(text: str) -> int:
     """Рахує кількість голосних літер у рядку."""
-    return sum(1 for letter in text if letter in VOWELS)
+    return sum(1 for letter in text.lower() if letter in VOWELS)
 
 
 def safe_divide(a: float, b: float) -> float:
