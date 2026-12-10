@@ -1,0 +1,37 @@
+name: Manual workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Кого привітати"
+        required: true
+        default: "Executer"
+        type: string
+  schedule:
+    - cron: "20 8 * * 3"
+
+jobs:
+  greeting:
+    name: Greeting job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show trigger
+        run: echo "Workflow started by event ${{ github.event_name }}"
+      - name: Send greeting
+        if: github.event_name == 'workflow_dispatch' && inputs.name != 'Executer'
+        run: echo "Hello ${{ inputs.name }}"
+
+  labs:
+    name: Labs info job
+    runs-on: ubuntu-latest
+    needs: greeting
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List lab folders
+        run: ls -d lab*
+      - name: Run lab script
+        run: python lab05_github_actions/lab.py
