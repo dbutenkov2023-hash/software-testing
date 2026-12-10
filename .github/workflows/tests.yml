@@ -1,0 +1,111 @@
+name: Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab01:
+    name: Lab 01 - unittest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unittest
+        working-directory: lab01_unittest
+        run: python -m unittest -v
+
+  lab02:
+    name: Lab 02 - pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run all tests
+        working-directory: lab02_pytest
+        run: pytest -v
+      - name: Run tests with marker unit
+        working-directory: lab02_pytest
+        run: pytest -m unit -v
+      - name: Collect tests only
+        working-directory: lab02_pytest
+        run: pytest --collect-only -q
+      - name: Broken test demo (-x --tb=short)
+        working-directory: lab02_pytest
+        continue-on-error: true
+        run: pytest broken_demo.py test_figure.py -x --tb=short
+
+  lab03:
+    name: Lab 03 - coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install pytest pytest-cov coverage
+      - name: Coverage before (only triangle test)
+        working-directory: lab03_coverage
+        run: |
+          coverage erase
+          coverage run -m pytest test_triangle_only.py -q
+          coverage report -m
+      - name: Coverage of unittest suite
+        working-directory: lab03_coverage
+        run: |
+          coverage erase
+          coverage run -m unittest discover -v
+          coverage report -m
+      - name: Coverage of pytest suite
+        working-directory: lab03_coverage
+        run: |
+          coverage erase
+          coverage run -m pytest -v
+          coverage report -m
+      - name: Test without assert
+        working-directory: lab03_coverage
+        run: |
+          coverage erase
+          coverage run -m pytest no_assert_example.py -q
+          coverage report -m
+      - name: pytest-cov with threshold 90%
+        working-directory: lab03_coverage
+        run: pytest --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=90
+      - name: HTML and XML reports
+        working-directory: lab03_coverage
+        run: |
+          coverage html
+          coverage xml
+          head -n 5 coverage.xml
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            lab03_coverage/htmlcov
+            lab03_coverage/coverage.xml
+
+  lab04:
+    name: Lab 04 - integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install flask pytest
+      - name: Run integration tests
+        working-directory: lab04_integration
+        run: pytest -m integration -v
