@@ -1,5 +1,9 @@
 # Тестування програмного забезпечення
 
+[![Tests](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/tests.yml/badge.svg)](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/tests.yml)
+[![Python application](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/python-app.yml/badge.svg)](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/python-app.yml)
+[![Manual workflow](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/manual.yml/badge.svg)](https://github.com/dbutenkov2023-hash/software-testing/actions/workflows/manual.yml)
+
 Лабораторні роботи з дисципліни «Тестування ПЗ та К».
 Виконав: студент групи КН-41 **Бутенков Денис**.
 
