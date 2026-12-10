@@ -1,0 +1,13 @@
+[run]
+source = .
+branch = true
+
+[report]
+omit =
+    test_*.py
+    no_assert_example.py
+    */tests/*
+    */__init__.py
+    */.venv/*
+exclude_lines =
+    pragma: no cover
